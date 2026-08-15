@@ -1,29 +1,30 @@
 <div class="container my-4">
+  <!-- Formulario de Registro -->
   <div class="card border-info mb-4">
     <div class="card-header bg-info text-white">Registrar Proveedor</div>
     <div class="card-body">
       <form (ngSubmit)="guardar()">
         <div class="row">
           <div class="col-md-4 mb-2">
-            <input type="text" class="form-control" placeholder="Nombre" [(ngModel)]="nuevoProveedor.nombre" name="nombre" required>
+            <input type="text" id="nombre" class="form-control" placeholder="Nombre" [(ngModel)]="nuevoProveedor.nombre" name="nombre" required>
           </div>
           <div class="col-md-4 mb-2">
-            <input type="text" class="form-control" placeholder="URL Fotografía" [(ngModel)]="nuevoProveedor.fotografia" name="fotografia" required>
+            <input type="text" id="fotografia" class="form-control" placeholder="URL Fotografía" [(ngModel)]="nuevoProveedor.fotografia" name="fotografia" required>
           </div>
           <div class="col-md-4 mb-2">
-            <input type="text" class="form-control" placeholder="URL Red Social" [(ngModel)]="nuevoProveedor.redSocial" name="redSocial" required>
+            <input type="text" id="redSocial" class="form-control" placeholder="URL Red Social" [(ngModel)]="nuevoProveedor.redSocial" name="redSocial" required>
           </div>
           <div class="col-md-12 mb-2">
-            <input type="text" class="form-control" placeholder="Descripción" [(ngModel)]="nuevoProveedor.descripcion" name="descripcion" required>
+            <input type="text" id="descripcion" class="form-control" placeholder="Descripción" [(ngModel)]="nuevoProveedor.descripcion" name="descripcion" required>
           </div>
           <div class="col-md-4 mb-2">
-            <input type="text" class="form-control" placeholder="Producto Top 1" [(ngModel)]="prod1" name="p1" required>
+            <input type="text" id="p1" class="form-control" placeholder="Producto Top 1" [(ngModel)]="prod1" name="p1" required>
           </div>
           <div class="col-md-4 mb-2">
-            <input type="text" class="form-control" placeholder="Producto Top 2" [(ngModel)]="prod2" name="p2" required>
+            <input type="text" id="p2" class="form-control" placeholder="Producto Top 2" [(ngModel)]="prod2" name="p2" required>
           </div>
           <div class="col-md-4 mb-2">
-            <input type="text" class="form-control" placeholder="Producto Top 3" [(ngModel)]="prod3" name="p3" required>
+            <input type="text" id="p3" class="form-control" placeholder="Producto Top 3" [(ngModel)]="prod3" name="p3" required>
           </div>
         </div>
         <button type="submit" class="btn btn-primary mt-2">Guardar Proveedor</button>
@@ -31,21 +32,42 @@
     </div>
   </div>
 
-
   <div class="row">
     <div class="col-md-4 mb-4" *ngFor="let prov of proveedores">
       <div class="card" style="width: 100%;">
-        <img [src]="prov.fotografia" class="card-img-top" alt="Foto del Proveedor" style="height: 180px; object-fit: cover;">
+        
+    
+        <ng-container *ngIf="prov.fotografia || prov.foto_url || prov.foto; else sinFoto">
+          <img [src]="prov.fotografia || prov.foto_url || prov.foto" class="card-img-top" alt="Foto del Proveedor" style="height: 180px; object-fit: cover;">
+        </ng-container>
+
+        <ng-template #sinFoto>
+          <div class="bg-secondary text-white d-flex align-items-center justify-content-center card-img-top" style="height: 180px;">
+            <span>Sin Foto</span>
+          </div>
+        </ng-template>
+
         <div class="card-body">
           <h5 class="card-title">{{ prov.nombre }}</h5>
-          <p class="card-text">{{ prov.descripcion }}</p>
+          <p class="card-text">{{ prov.descripcion || 'Sin descripción' }}</p>
         </div>
+
         <ul class="list-group list-group-flush">
           <li class="list-group-item text-muted"><strong>Top 3 Productos:</strong></li>
-          <li class="list-group-item" *ngFor="let prod of prov.productosMasVendidos">{{ prod }}</li>
+          
+        
+          <ng-container *ngIf="prov.productosMasVendidos && prov.productosMasVendidos.length > 0; else sinProductos">
+            <li class="list-group-item" *ngFor="let prod of prov.productosMasVendidos">{{ prod }}</li>
+          </ng-container>
+          
+          <ng-template #sinProductos>
+            <li class="list-group-item text-muted small">Sin productos registrados</li>
+          </ng-template>
         </ul>
+
         <div class="card-body d-flex justify-content-between align-items-center">
-          <a [href]="prov.redSocial" target="_blank" class="card-link">Red Social</a>
+          <a [href]="prov.redSocial" target="_blank" class="card-link" *ngIf="prov.redSocial">Red Social</a>
+          <span class="text-muted small" *ngIf="!prov.redSocial">Sin Red Social</span>
           <button class="btn btn-danger btn-sm" (click)="eliminar(prov.id)">Eliminar</button>
         </div>
       </div>

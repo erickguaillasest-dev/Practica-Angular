@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Articulo } from './articulo';
 import { ArticuloService } from './articulo.service';
+import { environment } from '../../environments/environment';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -17,7 +18,10 @@ export class ArticulosComponent implements OnInit {
   terminoBusqueda: string = '';
   
   fotoSeleccionada: File | null = null;
+  previewFoto: string | ArrayBuffer | null = null;
   isDragging: boolean = false;
+
+  public uploadsUrl: string = `${environment.apiUrl}/api/uploads/img/`;
 
   constructor(private articuloService: ArticuloService) { }
 
@@ -69,10 +73,18 @@ export class ArticulosComponent implements OnInit {
       return;
     }
     this.fotoSeleccionada = archivo;
+
+    const lector = new FileReader();
+    lector.onload = () => {
+      this.previewFoto = lector.result;
+    };
+    lector.readAsDataURL(archivo);
   }
 
   quitarFoto(event: Event): void {
     event.stopPropagation();
+    this.fotoSeleccionada = null;
+    this.previewFoto = null;
   }
 
   buscar(): void {
@@ -107,6 +119,7 @@ export class ArticulosComponent implements OnInit {
   editar(articulo: Articulo): void {
     this.articuloSeleccionado = { ...articulo };
     this.fotoSeleccionada = null;
+    this.previewFoto = articulo.foto ? `${this.uploadsUrl}${articulo.foto}` : null;
   }
 
   eliminar(id: number): void {
@@ -129,6 +142,7 @@ export class ArticulosComponent implements OnInit {
   limpiarFormulario(): void {
     this.articuloSeleccionado = new Articulo();
     this.fotoSeleccionada = null;
+    this.previewFoto = null;
     this.isDragging = false;
   }
 }

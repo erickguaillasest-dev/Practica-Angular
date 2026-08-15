@@ -9,20 +9,28 @@
     </div>
 
     <div class="row">
-      @for (proveedor of proveedores; track $index) {
+      @for (proveedor of proveedores; track proveedor.id ?? $index) {
         <div class="col-md-4 mb-4">
           <div class="card h-100 shadow-sm border-dark">
             
-            <!-- CORREGIDO: Usamos directamente la URL pública que viene de Supabase -->
+            <!-- Renderizado seguro de foto -->
             @if (proveedor.foto_url) {
-              <img [src]="proveedor.foto_url" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Foto proveedor">
+              <img 
+                [src]="proveedor.foto_url" 
+                class="card-img-top" 
+                style="height: 250px; object-fit: cover;" 
+                [alt]="proveedor.nombre"
+              >
             } @else {
-              <img src="https://via.placeholder.com/250?text=Sin+Foto" class="card-img-top" style="height: 250px; object-fit: cover;">
+              <!-- Recuadro nativo: Imposible que falle o lo bloquee un adblocker -->
+              <div class="bg-secondary text-white d-flex align-items-center justify-content-center card-img-top" style="height: 250px;">
+                <span>Sin Foto</span>
+              </div>
             }
             
             <div class="card-body">
-              <h5 class="card-title">{{proveedor.nombre}}</h5>
-              <p class="card-text">{{proveedor.descripcion}}</p>
+              <h5 class="card-title">{{ proveedor.nombre }}</h5>
+              <p class="card-text">{{ proveedor.descripcion || 'Sin descripción' }}</p>
             </div>
             
             <div class="card-footer bg-transparent text-center d-flex gap-2">

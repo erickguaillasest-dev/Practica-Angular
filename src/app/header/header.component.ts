@@ -1,27 +1,11 @@
-<<<<<<< HEAD
 import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-header',
-  standalone: false,
-  template: `
-    <h1>Curso de Angular con Spring</h1>
-  `
-})
-export class HeaderComponent {}
-=======
-import { Component } from "@angular/core";
-import { AppRoutingModule } from "../app-routing-module";
-
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
-  imports: [AppRoutingModule],
+  imports: [RouterLink, RouterLinkActive]
 })
 export class HeaderComponent {
-  
-  title: string = "Aplic. con Angular";
-
+  title: string = 'Aplic. con Angular';
 }
->>>>>>> fdf0f03 (cambio coin mejor estrructura)

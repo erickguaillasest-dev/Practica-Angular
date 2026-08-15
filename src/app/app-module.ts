@@ -1,4 +1,4 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -51,7 +51,10 @@ const routes: Routes = [
     FormArticuloComponent,
     RouterModule.forRoot(routes),
   ],
-  providers: [provideBrowserGlobalErrorListeners(), ClienteService, provideHttpClient()],
+  providers: [
+    ClienteService, 
+    provideHttpClient()
+  ],
   bootstrap: [App],
 })
 export class AppModule {}

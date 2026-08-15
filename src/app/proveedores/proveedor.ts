@@ -1,8 +1,10 @@
 export class Proveedor {
-  id!: number;
+  id?: number; 
   nombre!: string;
   descripcion!: string;
-  fotografia!: string;
-  productosMasVendidos: string[] = []; 
-  redSocial!: string;
+  fotografia?: string;
+  foto_url?: string;
+  foto?: string;
+  productosMasVendidos?: string[] = []; 
+  redSocial?: string;
 }

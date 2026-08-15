@@ -7,6 +7,6 @@ import { Component } from "@angular/core";
 })
 export class FooterComponent {
 
-    author: any ={nombre: 'Elkin', apellido: 'Castro'}; ;
+    author: any ={nombre: 'Erick', apellido: 'Guaillas'}; ;
 
 }

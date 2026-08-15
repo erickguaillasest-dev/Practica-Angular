@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Proveedor } from './proveedor';
 import { ProveedorService } from './proveedor.service';
 import Swal from 'sweetalert2';
@@ -13,21 +13,31 @@ export class Proveedores implements OnInit {
   proveedores: Proveedor[] = [];
 
   constructor(
-    private proveedorService: ProveedorService,
-    private cdr: ChangeDetectorRef 
+    private proveedorService: ProveedorService
   ) {}
 
   ngOnInit(): void {
+    this.cargarProveedores();
+  }
+
+  cargarProveedores(): void {
     this.proveedorService.getProveedores().subscribe({
       next: (datos) => {
         this.proveedores = datos;
-        this.cdr.detectChanges();
       },
-      error: (err) => console.error('Error al cargar proveedores:', err)
+      error: (err) => {
+        console.error('Error al cargar proveedores:', err);
+        Swal.fire('Error', 'No se pudieron cargar los proveedores', 'error');
+      }
     });
   }
 
   delete(proveedor: Proveedor): void {
+    if (!proveedor.id) {
+      Swal.fire('Error', 'El proveedor seleccionado no tiene un ID válido.', 'error');
+      return;
+    }
+
     Swal.fire({
       title: '¿Estás seguro?',
       text: `¿Deseas eliminar al proveedor ${proveedor.nombre}?`,
@@ -39,13 +49,17 @@ export class Proveedores implements OnInit {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        this.proveedorService.delete(proveedor.id).subscribe(
-          response => {
-            this.proveedores = this.proveedores.filter(prov => prov !== proveedor);
-            this.cdr.detectChanges(); 
-            Swal.fire('Eliminado!', `Proveedor ${proveedor.nombre} eliminado.`, 'success');
+        this.proveedorService.delete(proveedor.id!).subscribe({
+          next: () => {
+            // Filtramos por ID para asegurar eliminar el ítem correcto
+            this.proveedores = this.proveedores.filter(prov => prov.id !== proveedor.id);
+            Swal.fire('¡Eliminado!', `Proveedor ${proveedor.nombre} eliminado con éxito.`, 'success');
+          },
+          error: (err) => {
+            console.error('Error al eliminar proveedor:', err);
+            Swal.fire('Error', 'No se pudo eliminar el proveedor de la base de datos.', 'error');
           }
-        );
+        });
       }
     });
   }

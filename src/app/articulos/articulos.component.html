@@ -30,6 +30,31 @@
                 <input type="number" class="form-control" placeholder="Precio" [(ngModel)]="articuloSeleccionado.precio" name="precio" required>
               </div>
             </div>
+
+            <div class="row mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Imagen del artículo</label>
+                <div class="border border-2 rounded p-3 text-center"
+                     [class.border-primary]="isDragging"
+                     (dragover)="onDragOver($event)"
+                     (dragleave)="onDragLeave($event)"
+                     (drop)="onDrop($event)"
+                     (click)="fileInput.click()"
+                     style="cursor: pointer;">
+                  <input #fileInput type="file" accept="image/*" hidden (change)="seleccionarFoto($event)">
+                  <p class="mb-0 text-muted">Arrastra una imagen aquí o haz clic para seleccionarla</p>
+                </div>
+              </div>
+              <div class="col-md-6 text-center">
+                @if (previewFoto) {
+                  <img [src]="previewFoto" alt="Vista previa" class="img-thumbnail mt-2" style="max-height: 120px;">
+                  <button type="button" class="btn btn-sm btn-outline-danger d-block mx-auto mt-1" (click)="quitarFoto($event)">Quitar imagen</button>
+                } @else {
+                  <p class="text-muted mt-4">Sin imagen seleccionada</p>
+                }
+              </div>
+            </div>
+
             <button type="submit" class="btn btn-success mt-2">{{ articuloSeleccionado.id ? 'Actualizar' : 'Guardar' }}</button>
             <button type="button" class="btn btn-secondary mt-2 ms-2" (click)="limpiarFormulario()">Cancelar</button>
           </form>
@@ -39,6 +64,7 @@
       <table class="table table-bordered table-striped">
         <thead>
           <tr>
+            <th>Foto</th>
             <th>Código</th>
             <th>Nombre</th>
             <th>Categoría</th>
@@ -48,6 +74,13 @@
         </thead>
         <tbody>
           <tr *ngFor="let art of articulosFiltrados">
+            <td>
+              @if (art.foto) {
+                <img [src]="uploadsUrl + art.foto" alt="{{ art.nombre }}" class="img-thumbnail" style="max-height: 60px;">
+              } @else {
+                <span class="text-muted">Sin foto</span>
+              }
+            </td>
             <td>{{ art.codigo }}</td>
             <td>{{ art.nombre }}</td>
             <td>{{ art.categoria }}</td>
@@ -58,7 +91,7 @@
             </td>
           </tr>
           <tr *ngIf="!articulosFiltrados || articulosFiltrados.length === 0">
-            <td colspan="5" class="text-center text-muted">No se encontraron artículos registrados.</td>
+            <td colspan="6" class="text-center text-muted">No se encontraron artículos registrados.</td>
           </tr>
         </tbody>
       </table>

@@ -1,41 +1,34 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HeaderComponent } from './header/header.component';
-import { AppComponent } from './app.component';
-import { FooterComponent } from '../footer/footer.component';
-import { DirectivaComponent } from './directiva/directiva.component';
-import { ClientesComponent } from './clientes/clientes.component';
-import { ClienteService } from './clientes/cliente.service';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
 
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { FormComponent } from './clientes/from.component';
-import { FormsModule } from '@angular/forms';
+import { AppComponent } from './app.component';
+import { HeaderComponent } from './header/header.component';
+import { FooterComponent } from './footer/footer.component';
+import { DirectivaComponent } from './directiva/directiva.component';
+import { ClientesComponent } from './clientes/clientes.component';
 import { ArticulosComponent } from './articulos/articulos.component';
 import { ProveedoresComponent } from './proveedores/proveedores.component';
+import { ClienteService } from './clientes/cliente.service';
+import { FormComponent } from './clientes/form';
 
 const routes: Routes = [
-  {path: '', redirectTo: '',pathMatch: 'full'},
-  {path: 'directivas', component: DirectivaComponent},
-  {path: 'clientes', component: ClientesComponent},
+  { path: '', redirectTo: '', pathMatch: 'full' },
+  { path: 'directivas', component: DirectivaComponent },
+  { path: 'clientes', component: ClientesComponent },
   { path: 'clientes/form', component: FormComponent },
-  {path: 'clientes/form/:id', component: FormComponent},
-  {path: 'articulos', component: ArticulosComponent},
+  { path: 'clientes/form/:id', component: FormComponent },
+  { path: 'articulos', component: ArticulosComponent },
   { path: 'proveedores', component: ProveedoresComponent }
-  
-
-
 ];
-
 
 @NgModule({
   declarations: [
     AppComponent,
-    HeaderComponent,
-    FooterComponent,
     DirectivaComponent,
     ClientesComponent,
-    FormComponent,
     ArticulosComponent,
     ProveedoresComponent
   ],
@@ -43,9 +36,15 @@ const routes: Routes = [
     BrowserModule,
     HttpClientModule,
     FormsModule,
+    HeaderComponent,   
+    FooterComponent,  
+    FormComponent,
     RouterModule.forRoot(routes)
   ],
-  providers: [ClienteService],
+  providers: [
+    ClienteService,
+    provideHttpClient()
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule {}
